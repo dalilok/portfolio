@@ -1,0 +1,425 @@
+{
+ "profile": {
+  "name": {
+   "en": "Dalilok",
+   "ar": "دليلك"
+  },
+  "role": {
+   "en": "Editing & motion design",
+   "ar": "مونتاج وموشن ديزاين"
+  },
+  "email": "dalilokchannel@gmail.com",
+  "whatsapp": "",
+  "instagram": "https://www.instagram.com/dalilok_channel/",
+  "youtube": "https://www.youtube.com/channel/UCYSyVgXzbOpOq5QcbhAJCCg",
+  "booking": "",
+  "reel": "",
+  "reelPoster": "media/naim.jpg",
+  "accent": "#ff4b33",
+  "logo": "media/logo.png"
+ },
+ "texts": {
+  "heroTitle": {
+   "en": "Short-form edits that keep people watching.",
+   "ar": "مونتاج قصير يجعل الناس يكملون المشاهدة."
+  },
+  "heroLead": {
+   "en": "Reels, TikToks, Shorts and ads for brands and creators, cut for retention and finished with custom motion graphics. Delivered in English or Arabic, in every format you post.",
+   "ar": "ريلز وتيك توك وشورتس وإعلانات للشركات وصناع المحتوى، بقص يحافظ على انتباه المشاهد وموشن جرافيك مصمم خصيصا. بالعربية أو الإنجليزية، وبكل المقاسات التي تنشر بها."
+  },
+  "aboutTitle": {
+   "en": "An editor who also teaches editing.",
+   "ar": "مونتير يعلّم المونتاج أيضا."
+  },
+  "aboutBody": {
+   "en": "I'm a Moroccan video editor and motion designer. I edit short-form content for brands and creators, and I run Dalilok, an Arabic YouTube channel where 26,900 people learn editing from me. That means you get someone who can explain every choice in your edit, works fast in DaVinci Resolve, and writes to you in English, Arabic or French.",
+   "ar": "أنا مونتير ومصمم موشن جرافيك من المغرب. أمنتج المحتوى القصير للشركات وصناع المحتوى، وأدير قناة دليلك على يوتيوب حيث يتعلم مني المونتاج 26,900 شخص. يعني ذلك أنك تتعامل مع شخص يشرح لك كل قرار في الفيديو، ويعمل بسرعة على دافينشي ريزولف، ويتواصل معك بالعربية أو الإنجليزية أو الفرنسية."
+  },
+  "ctaTitle": {
+   "en": "Have footage? Let's make it worth watching.",
+   "ar": "عندك فيديو خام؟ لنجعله يستحق المشاهدة."
+  },
+  "ctaLead": {
+   "en": "Tell me what you need in two minutes. I reply within 24 hours with a plan and a quote.",
+   "ar": "أخبرني بما تحتاجه في دقيقتين، وأرد عليك خلال 24 ساعة بخطة وعرض سعر."
+  }
+ },
+ "facts": [
+  {
+   "value": "26.9K",
+   "en": "people learn editing on my YouTube channel",
+   "ar": "شخص يتعلمون المونتاج في قناتي على يوتيوب"
+  },
+  {
+   "value": "195K",
+   "en": "views on a single video I edited",
+   "ar": "مشاهدة لفيديو واحد من مونتاجي"
+  },
+  {
+   "value": "3",
+   "en": "countries I've delivered for: Jordan, Syria, Morocco",
+   "ar": "دول عملت لعملاء منها: الأردن وسوريا والمغرب"
+  }
+ ],
+ "categories": [
+  {
+   "key": "ads",
+   "en": "Ads",
+   "ar": "إعلانات"
+  },
+  {
+   "key": "reels",
+   "en": "Short-form & Reels",
+   "ar": "ريلز وفيديو قصير"
+  },
+  {
+   "key": "youtube",
+   "en": "YouTube",
+   "ar": "يوتيوب"
+  },
+  {
+   "key": "motion",
+   "en": "Motion",
+   "ar": "موشن"
+  }
+ ],
+ "works": [
+  {
+   "title": {
+    "en": "Wekar",
+    "ar": "وقار"
+   },
+   "cats": [
+    "ads",
+    "reels",
+    "motion"
+   ],
+   "client": "Wekar",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "",
+    "ar": ""
+   },
+   "video": "https://dalilok-portfolio.pages.dev/assets/media/20261106-dalilak-timeline-2-vertical-20261106-155-99kl.mp4",
+   "poster": "media/wekar.jpg",
+   "vertical": true,
+   "hero": true
+  },
+  {
+   "title": {
+    "en": "Ruya #1",
+    "ar": "رؤية 1"
+   },
+   "cats": [
+    "ads",
+    "motion"
+   ],
+   "client": "Ruya · رؤية",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "",
+    "ar": ""
+   },
+   "video": "https://dalilok-portfolio.pages.dev/assets/media/20261106-dalilak-timeline-2-vertical-20261106-154-686r.mp4",
+   "poster": "media/roya.jpg",
+   "vertical": true,
+   "hero": true
+  },
+  {
+   "title": {
+    "en": "Teckman Agency",
+    "ar": "Teckman Agency"
+   },
+   "cats": [
+    "ads",
+    "reels",
+    "motion"
+   ],
+   "client": "Teckman Agency",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "",
+    "ar": ""
+   },
+   "video": "https://dalilok-portfolio.pages.dev/assets/media/20261106-dalilak-timeline-2-vertical-20261106-155-muck.mp4",
+   "poster": "media/teckman.jpg",
+   "vertical": true,
+   "hero": true
+  },
+  {
+   "title": {
+    "en": "Naim",
+    "ar": "نعيم"
+   },
+   "cats": [
+    "reels",
+    "motion"
+   ],
+   "client": "Naim",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "",
+    "ar": ""
+   },
+   "video": "https://dalilok-portfolio.pages.dev/assets/media/20261106-dalilak-timeline-2-vertical-20261106-161-sxe0.mp4",
+   "poster": "media/naim.jpg",
+   "vertical": true,
+   "hero": true
+  },
+  {
+   "title": {
+    "en": "MR: BARHOOM",
+    "ar": "MR: BARHOOM"
+   },
+   "cats": [
+    "youtube",
+    "motion"
+   ],
+   "client": "MR: BARHOOM",
+   "role": {
+    "en": "Editing the intro",
+    "ar": "مونتاج المقدمة"
+   },
+   "result": {
+    "en": "55K views",
+    "ar": "55 ألف مشاهدة"
+   },
+   "video": "https://www.youtube.com/watch?v=dNFEOlZTsy8",
+   "poster": "media/barhoom.jpg",
+   "vertical": false,
+   "hero": false
+  },
+  {
+   "title": {
+    "en": "Dalilok channel",
+    "ar": "قناة دليلك"
+   },
+   "cats": [
+    "youtube",
+    "motion"
+   ],
+   "client": "Dalilok",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "195K views",
+    "ar": "195 ألف مشاهدة"
+   },
+   "video": "https://www.youtube.com/watch?v=kILQx-zbWe0",
+   "poster": "media/reels-1.jpg",
+   "vertical": false,
+   "hero": false
+  },
+  {
+   "title": {
+    "en": "Kinaproo",
+    "ar": "Kinaproo"
+   },
+   "cats": [
+    "youtube",
+    "motion"
+   ],
+   "client": "Kinaproo",
+   "role": {
+    "en": "Editing and motion graphics for the intro",
+    "ar": "مونتاج وموشن جرافيك للمقدمة"
+   },
+   "result": {
+    "en": "",
+    "ar": ""
+   },
+   "video": "https://dalilok-portfolio.pages.dev/assets/media/20261105-dalilak-timeline-1-20261105-155708-pgqx.mp4",
+   "poster": "media/kinaproo.jpg",
+   "vertical": false,
+   "hero": false
+  },
+  {
+   "title": {
+    "en": "Dalilok channel",
+    "ar": "قناة دليلك"
+   },
+   "cats": [
+    "youtube",
+    "motion"
+   ],
+   "client": "Dalilok",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "157K views",
+    "ar": "157 ألف مشاهدة"
+   },
+   "video": "https://www.youtube.com/watch?v=16IaMfrrQF4",
+   "poster": "media/silasa.jpg",
+   "vertical": false,
+   "hero": false
+  },
+  {
+   "title": {
+    "en": "Dalilok channel",
+    "ar": "قناة دليلك"
+   },
+   "cats": [
+    "youtube",
+    "motion"
+   ],
+   "client": "Dalilok",
+   "role": {
+    "en": "Edit and motion graphics",
+    "ar": "مونتاج وموشن جرافيك"
+   },
+   "result": {
+    "en": "49K views",
+    "ar": "49 ألف مشاهدة"
+   },
+   "video": "https://www.youtube.com/watch?v=7blny5xjjr4",
+   "poster": "media/reels-2.jpg",
+   "vertical": false,
+   "hero": false
+  }
+ ],
+ "services": [
+  {
+   "en": "Short-form editing",
+   "ar": "مونتاج الفيديو القصير",
+   "den": "Reels, TikToks and Shorts cut for the first three seconds and the last frame: hooks, pacing, pro captions, sound design and color.",
+   "dar": "ريلز وتيك توك وشورتس بقص مدروس من أول ثلاث ثوان إلى آخر لقطة: الافتتاحية والإيقاع والكابشن والمؤثرات الصوتية والألوان."
+  },
+  {
+   "en": "Motion graphics",
+   "ar": "الموشن جرافيك",
+   "den": "Animated titles, logo reveals, product callouts and explainer scenes designed in your brand colors, not pulled from a template pack.",
+   "dar": "عناوين متحركة وظهور الشعار وإبراز المنتج ومشاهد شرح مصممة بألوان علامتك، لا قوالب جاهزة."
+  },
+  {
+   "en": "Ads & paid social",
+   "ar": "إعلانات السوشيال ميديا",
+   "den": "Ad edits built to test: several hooks, lengths and ratios from one shoot, ready for Meta, TikTok and Snapchat.",
+   "dar": "إعلانات جاهزة للتجربة: عدة افتتاحيات وأطوال ومقاسات من تصوير واحد، جاهزة لميتا وتيك توك وسناب شات."
+  }
+ ],
+ "packages": [
+  {
+   "en": "Single video",
+   "ar": "فيديو واحد",
+   "price": {
+    "en": "Price on request",
+    "ar": "السعر حسب الطلب"
+   },
+   "featured": false,
+   "badge": {
+    "en": "",
+    "ar": ""
+   },
+   "items": {
+    "en": [
+     "One video, any length (for example 60 or 90 seconds)",
+     "Professional captions and on-screen text",
+     "Professional motion graphics to get the idea across",
+     "Sound design",
+     "2 rounds of revisions",
+     "9:16, 1:1 and 16:9 exports, on request"
+    ],
+    "ar": [
+     "فيديو واحد بأي مدة (مثلا 60 أو 90 ثانية أو أكثر)",
+     "كابشن ونصوص احترافية",
+     "موشن جرافيك احترافي لإيصال فكرة الفيديو",
+     "مؤثرات صوتية",
+     "جولتا تعديل",
+     "تصدير بمقاسات 9:16 و1:1 و16:9 حسب طلبك"
+    ]
+   }
+  },
+  {
+   "en": "Monthly content | Ad campaign",
+   "ar": "محتوى شهري | حملة إعلانية",
+   "price": {
+    "en": "Price on request",
+    "ar": "السعر حسب الطلب"
+   },
+   "featured": true,
+   "badge": {
+    "en": "Best value",
+    "ar": "الخيار الأفضل"
+   },
+   "items": {
+    "en": [
+     "As many short videos as you need each month",
+     "Consistent look and caption style",
+     "Professional motion graphics in every video to get the idea across",
+     "Ad campaigns: several hooks and versions from one shoot",
+     "Priority turnaround"
+    ],
+    "ar": [
+     "عدد الفيديوهات القصيرة الذي تحتاجه كل شهر",
+     "هوية بصرية وأسلوب كابشن ثابت",
+     "موشن جرافيك احترافي في كل فيديو لإيصال الفكرة",
+     "حملات إعلانية: عدة افتتاحيات ونسخ من تصوير واحد",
+     "أولوية في التسليم"
+    ]
+   }
+  }
+ ],
+ "process": [
+  {
+   "en": "Brief",
+   "ar": "الفكرة",
+   "den": "You send footage, references and the goal. A short call if needed.",
+   "dar": "ترسل الفيديو الخام والأمثلة والهدف، ومكالمة قصيرة إن احتجنا."
+  },
+  {
+   "en": "First cut",
+   "ar": "النسخة الأولى",
+   "den": "You get a first version with a private link to comment on.",
+   "dar": "تصلك أول نسخة برابط خاص لتضع ملاحظاتك عليه."
+  },
+  {
+   "en": "Revisions",
+   "ar": "التعديلات",
+   "den": "I apply your notes until it's right, within the agreed rounds.",
+   "dar": "أطبق ملاحظاتك حتى يصبح كما تريد، ضمن الجولات المتفق عليها."
+  },
+  {
+   "en": "Delivery",
+   "ar": "التسليم",
+   "den": "Final files in every ratio you post, plus the project if you need it.",
+   "dar": "الملفات النهائية بكل المقاسات التي تنشر بها، ومعها المشروع إن احتجته."
+  }
+ ],
+ "testimonials": [],
+ "faq": [],
+ "needs": [
+  {
+   "en": "Short-form editing, talking head",
+   "ar": "مونتاج فيديو قصير مع ظهور الوجه (Talking head)"
+  },
+  {
+   "en": "Short-form editing, motion graphics only (no face)",
+   "ar": "مونتاج فيديو قصير بالموشن جرافيك فقط بدون ظهور الوجه"
+  },
+  {
+   "en": "Monthly content",
+   "ar": "محتوى شهري"
+  },
+  {
+   "en": "Ad campaign",
+   "ar": "حملة إعلانية"
+  }
+ ]
+}
