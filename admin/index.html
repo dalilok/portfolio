@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم البورتفوليو</title>
+<meta name="claude:search" content="Arabic admin panel for a video editor's portfolio website. The owner signs in with a GitHub key, then edits profile and contact links, adds or removes work videos with thumbnails, and changes services, packages, process steps, testimonials and FAQ in Arabic and English before saving. Dark interface with red accents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ff4b33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0e0f;--s1:#161617;--s2:#1e1e20;--line:#2c2c2f;--acc:#ff4b33;--ink:#f4f2ee;--mut:#a3a19c;--grn:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2{font-family:"Noto Kufi Arabic",sans-serif;font-weight:800;line-height:1.3;margin:0 0 .4em}
+h1{font-size:clamp(22px,4vw,30px)}h2{font-size:20px}
+header{position:sticky;top:0;z-index:5;background:#0e0e0fe6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1000px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hd b{font:800 17px "Noto Kufi Arabic",sans-serif;flex:1;display:flex;align-items:center;gap:10px}
+.hd b i{width:11px;height:11px;border-radius:50%;background:var(--acc)}
+main{max-width:1000px;margin:auto;padding:24px 16px 140px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer;text-decoration:none}
+.btn.a{background:var(--acc);color:#fff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input[type=color]{padding:4px;width:80px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--acc)}
+textarea{min-height:84px;resize:vertical}
+.en{direction:ltr;text-align:left}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.item{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.ih{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.ih strong{flex:1}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.ib:disabled{opacity:.3}
+.ib.del{color:#ff8a7a}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:8px;margin:0 0 20px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{position:fixed;bottom:0;inset-inline:0;background:#0e0e0ff0;border-top:1px solid var(--line);backdrop-filter:blur(10px);z-index:6}
+.bar>div{max-width:1000px;margin:auto;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.msg{flex:1;font-size:15px;color:var(--mut);min-width:12em}
+.msg.err{color:#ff8a7a}.msg.ok{color:var(--grn)}
+.thumbrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.thumbrow img{width:60px;height:90px;object-fit:cover;border-radius:8px;background:#222}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hint{font-size:14px;color:var(--mut);margin:6px 0 0}
+ol.steps{padding-inline-start:22px}
+ol.steps li{margin-bottom:8px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="hd"><b><i></i>لوحة تحكم البورتفوليو</b><a class="btn o" href="../" target="_blank" rel="noopener">فتح الموقع</a><button class="btn o" type="button" id="logout" hidden>تسجيل الخروج</button></div></header>
+<main>
+  <section id="login" class="card">
+    <h1>الدخول إلى لوحة التحكم</h1>
+    <p class="mut">تحتاج مفتاح GitHub مرة واحدة على هذا الجهاز. يبقى المفتاح في متصفحك فقط، ولا يُرسل إلا إلى GitHub.</p>
+    <ol class="steps small mut">
+      <li>افتح GitHub ثم Settings ثم Developer settings ثم Fine-grained tokens ثم Generate new token.</li>
+      <li>في Repository access اختر Only select repositories واختر مستودع البورتفوليو فقط.</li>
+      <li>في Permissions اختر Contents: Read and write، ثم أنشئ المفتاح وانسخه.</li>
+    </ol>
+    <label for="token">مفتاح GitHub</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" class="en" placeholder="github_pat_...">
+    <p class="hint" id="repoHint"></p>
+    <div style="margin-top:14px"><button class="btn a" type="button" id="loginBtn">دخول</button></div>
+    <p class="msg err" id="loginMsg" role="status"></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel"></div>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden><div>
+  <span class="msg" id="msg" role="status"></span>
+  <button class="btn o" type="button" id="preview">معاينة</button>
+  <button class="btn o" type="button" id="reload">تراجع عن التغييرات</button>
+  <button class="btn a" type="button" id="save">حفظ ونشر</button>
+</div></div>
+
+<script>
+{
+/* المستودع يُعرف تلقائيا من رابط الموقع: USER.github.io/REPO/admin */
+const host = location.hostname, seg = location.pathname.split("/").filter(Boolean);
+const OWNER = /\.github\.io$/i.test(host) ? host.split(".")[0] : "dalilok";
+const REPO = /\.github\.io$/i.test(host) ? (seg.length > 1 && seg[0] !== "admin" ? seg[0] : host) : "portfolio";
+const BRANCH = "main";
+const REPOAPI = `https://api.github.com/repos/${OWNER}/${REPO}/`;
+const KEY = "pfToken:" + OWNER + "/" + REPO;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const msg = (t, k) => { $("msg").textContent = t; $("msg").className = "msg" + (k ? " " + k : ""); };
+const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
+let TOKEN = ""; try { TOKEN = localStorage.getItem(KEY) || ""; } catch (e) {}
+$("repoHint").textContent = `المستودع: ${OWNER}/${REPO}`;
+
+const api = async (path, method = "GET", body) => {
+  const r = await fetch(REPOAPI + path, { method, cache: "no-store", headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+};
+const commitFiles = async (files, message) => {
+  const ref = await api(`git/ref/heads/${BRANCH}`), base = ref.object.sha, bc = await api(`git/commits/${base}`), tree = [];
+  for (const [path, f] of Object.entries(files)) {
+    if (f.base64 != null) { const b = await api("git/blobs", "POST", { content: f.base64, encoding: "base64" }); tree.push({ path, mode: "100644", type: "blob", sha: b.sha }); }
+    else tree.push({ path, mode: "100644", type: "blob", content: f.text });
+  }
+  const t = await api("git/trees", "POST", { base_tree: bc.tree.sha, tree });
+  const c = await api("git/commits", "POST", { message, tree: t.sha, parents: [base] });
+  await api(`git/refs/heads/${BRANCH}`, "PATCH", { sha: c.sha });
+};
+const errText = e => e.status === 401 ? "المفتاح غير صالح أو انتهت مدته. سجّل الخروج وأدخل مفتاحا جديدا."
+  : e.status === 403 || e.status === 404 ? `المفتاح لا يملك صلاحية التعديل على المستودع ${OWNER}/${REPO}.`
+  : e.status === 409 || e.status === 422 ? "تغيّر الموقع أثناء الحفظ. حاول مرة أخرى."
+  : "تعذّر الاتصال بـ GitHub. تحقق من الإنترنت وحاول مرة أخرى.";
+
+/* ===== الحالة ===== */
+let C = null, ORIG = "", UPLOADS = {}, TAB = "profile";
+const getP = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const setP = (o, p, v) => { const ks = p.split("."), last = ks.pop(); const t = ks.reduce((a, k) => a[k] ??= (/^\d+$/.test(k) ? [] : {}), o); t[last] = v; };
+const changed = () => !!C && (JSON.stringify(C) !== ORIG || Object.keys(UPLOADS).length > 0);
+const dirty = () => changed() ? msg("لديك تغييرات غير محفوظة.") : msg("لا توجد تغييرات.");
+const norm = c => {
+  c = c && typeof c === "object" ? c : {};
+  c.profile ??= {}; c.texts ??= {};
+  for (const k of ["facts","categories","works","services","packages","process","testimonials","faq","needs"]) if (!Array.isArray(c[k])) c[k] = [];
+  c.packages.forEach(p => { p.price ??= { en: "", ar: "" }; p.items ??= { en: [], ar: [] }; p.badge ??= { en: "", ar: "" }; });
+  c.works.forEach(w => { if (!Array.isArray(w.cats)) w.cats = w.cat ? [w.cat] : []; delete w.cat; w.role ??= { en: "", ar: "" }; });
+  return c;
+};
+
+/* ===== أدوات الحقول ===== */
+const f = (label, path, o = {}) => {
+  const v = getP(C, path) ?? "", cls = o.en ? ' class="en"' : "", ph = o.ph ? ` placeholder="${esc(o.ph)}"` : "";
+  const ctl = o.area ? `<textarea data-bind="${path}"${cls}${ph} aria-label="${esc(label)}">${esc(v)}</textarea>` : `<input data-bind="${path}"${cls}${ph} aria-label="${esc(label)}" value="${esc(v)}"${o.type ? ` type="${o.type}"` : ""}>`;
+  return (o.bare ? "" : `<label>${esc(label)}</label>`) + ctl + (o.hint ? `<p class="hint">${esc(o.hint)}</p>` : "");
+};
+const pairP = (label, a, e, area) => `<label>${esc(label)}</label><div class="pair">${f(label + " بالعربية", a, { area, bare: true, ph: "بالعربية" })}${f(label + " بالإنجليزية", e, { area, en: true, bare: true, ph: "In English" })}</div>`;
+const pair = (label, base, area) => pairP(label, base + ".ar", base + ".en", area);
+const lines = (label, a, e) => `<label>${esc(label)} <span class="mut small">(سطر لكل نقطة)</span></label><div class="pair"><textarea data-lines="${a}" aria-label="${esc(label)} بالعربية">${esc((getP(C, a) || []).join("\n"))}</textarea><textarea data-lines="${e}" class="en" aria-label="${esc(label)} بالإنجليزية">${esc((getP(C, e) || []).join("\n"))}</textarea></div>`;
+const head = (list, i, n, title) => `<div class="ih"><strong>${esc(title)}</strong><button class="ib" type="button" data-act="up" data-list="${list}" data-i="${i}" aria-label="لأعلى"${i === 0 ? " disabled" : ""}>↑</button><button class="ib" type="button" data-act="down" data-list="${list}" data-i="${i}" aria-label="لأسفل"${i === n - 1 ? " disabled" : ""}>↓</button><button class="ib del" type="button" data-act="del" data-list="${list}" data-i="${i}" aria-label="حذف">×</button></div>`;
+const addBtn = (list, label) => `<button class="btn o" type="button" data-act="add" data-list="${list}">+ ${esc(label)}</button>`;
+const NEW = {
+  works: () => ({ cats: [], title: { en: "", ar: "" }, client: "", role: { en: "", ar: "" }, result: { en: "", ar: "" }, video: "", poster: "", vertical: true }),
+  services: () => ({ en: "", ar: "", den: "", dar: "" }),
+  process: () => ({ en: "", ar: "", den: "", dar: "" }),
+  faq: () => ({ en: "", ar: "", den: "", dar: "" }),
+  packages: () => ({ en: "", ar: "", price: { en: "Price on request", ar: "السعر حسب الطلب" }, items: { en: [], ar: [] }, featured: false, badge: { en: "", ar: "" } }),
+  needs: () => ({ en: "", ar: "" }),
+  testimonials: () => ({ quote: { en: "", ar: "" }, name: "", role: { en: "", ar: "" } }),
+  facts: () => ({ value: "", en: "", ar: "" }),
+  categories: () => ({ key: "c" + Date.now().toString(36), en: "", ar: "" })
+};
+
+const TABS = { profile: "الملف والتواصل", works: "الأعمال", offer: "الخدمات والباقات", texts: "النصوص والأسئلة", tm: "آراء العملاء" };
+const draw = () => {
+  $("tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="tab" role="tab" type="button" data-tab="${k}" aria-selected="${k === TAB}">${v}</button>`).join("");
+  const P = "profile", W = C.works, n = a => a.length;
+  let h = "";
+  if (TAB === "profile") h = `
+    <div class="card"><h2>الاسم والتخصص</h2>${pair("الاسم الظاهر", "profile.name")}${pair("التخصص", "profile.role")}
+      <label>الشعار</label><div class="thumbrow"><span class="btn o file">رفع شعار (PNG شفاف)<input type="file" accept="image/png,image/svg+xml,image/webp" data-up="profile.logo" data-kind="image"></span>${C.profile.logo ? `<img src="${esc(src(C.profile.logo))}" alt="" style="width:auto;height:40px;object-fit:contain;background:none">` : ""}</div>
+      <label for="accent">لون التمييز</label><input id="accent" type="color" data-bind="profile.accent" value="${esc(C.profile.accent || "#ff4b33")}"></div>
+    <div class="card"><h2>التواصل</h2>
+      ${f("البريد الإلكتروني", P + ".email", { en: true, type: "email", ph: "name@example.com" })}
+      ${f("رقم واتساب مع رمز الدولة", P + ".whatsapp", { en: true, ph: "2126XXXXXXXX", hint: "أرقام فقط بدون + أو صفر في البداية، مثل 2126 ثم رقمك." })}
+      ${f("رابط إنستغرام", P + ".instagram", { en: true, ph: "https://www.instagram.com/..." })}
+      ${f("رابط حجز مكالمة (اختياري)", P + ".booking", { en: true, ph: "https://calendly.com/...", hint: "يمكنك إنشاء رابط مجاني على Calendly أو Cal.com." })}
+      ${f("رابط قناة يوتيوب", P + ".youtube", { en: true })}
+      <p class="hint">أي خانة تتركها فارغة تختفي من الموقع.</p></div>
+    <div class="card"><h2>الشوريل</h2>
+      ${f("رابط الشوريل", P + ".reel", { en: true, ph: "YouTube / Vimeo / Drive / Instagram", hint: "أو ارفع ملف فيديو قصير (أقل من 25 ميغا) يشتغل وحده داخل الهاتف في أعلى الموقع." })}
+      <div class="thumbrow"><span class="btn o file">رفع فيديو الشوريل<input type="file" accept="video/mp4,video/webm" data-up="profile.reel" data-kind="video"></span>
+      <span class="btn o file">رفع صورة غلاف<input type="file" accept="image/*" data-up="profile.reelPoster" data-kind="image"></span>${C.profile.reelPoster ? `<img src="${esc(src(C.profile.reelPoster))}" alt="">` : ""}</div></div>
+    <div class="card"><h2>أرقام تحت العنوان</h2>${C.facts.map((x, i) => `<div class="item">${head("facts", i, n(C.facts), x.value || "رقم")}${f("الرقم", `facts.${i}.value`, { en: true, ph: "26.9K" })}${pairP("الوصف", `facts.${i}.ar`, `facts.${i}.en`)}</div>`).join("")}${addBtn("facts", "إضافة رقم")}
+      <p class="hint">ضع فقط أرقاما حقيقية يمكنك إثباتها.</p></div>`;
+  if (TAB === "works") h = `
+    <div class="card"><h2>الأعمال</h2><p class="mut small">الترتيب هنا هو نفس ترتيبها في الموقع. ضع أقوى عمل أولا.</p>
+    ${W.map((w, i) => `<div class="item">${head("works", i, n(W), (w.title && (w.title.ar || w.title.en)) || "عمل جديد")}
+      ${pair("العنوان", `works.${i}.title`)}
+      <label>النوع</label><div style="display:flex;gap:18px;flex-wrap:wrap">${C.categories.map(c => `<label class="chk" style="margin:0"><input type="checkbox" data-cat="${i}" value="${esc(c.key)}"${(w.cats || []).includes(c.key) ? " checked" : ""}> ${esc(c.ar || c.en)}</label>`).join("")}</div>
+      ${f("العميل (اتركه فارغا إن لم يُسمح بذكره)", `works.${i}.client`)}
+      ${pair("دورك في العمل", `works.${i}.role`)}
+      ${pair("النتيجة (اختياري، أرقام حقيقية فقط)", `works.${i}.result`)}
+      ${f("رابط الفيديو", `works.${i}.video`, { en: true, ph: "YouTube / Instagram / TikTok / Drive / Vimeo" })}
+      <div class="thumbrow"><span class="btn o file">رفع صورة الغلاف<input type="file" accept="image/*" data-up="works.${i}.poster" data-kind="image"></span>
+      <span class="btn o file">رفع ملف فيديو<input type="file" accept="video/mp4,video/webm" data-up="works.${i}.video" data-kind="video"></span>
+      ${w.poster ? `<img src="${esc(src(w.poster))}" alt="">` : ""}</div>
+      <label class="chk"><input type="checkbox" data-bool="works.${i}.vertical"${w.vertical !== false ? " checked" : ""}> فيديو عمودي (9:16) يظهر مع الشورتس، وإلا يظهر مع فيديوهات يوتيوب</label>
+      <label class="chk"><input type="checkbox" data-bool="works.${i}.hero"${w.hero ? " checked" : ""}> تظهر صورته داخل الهاتف في أعلى الموقع</label></div>`).join("")}
+    ${addBtn("works", "إضافة عمل")}</div>
+    <div class="card"><h2>أنواع الأعمال (أزرار الفلتر)</h2>${C.categories.map((c, i) => `<div class="item">${head("categories", i, n(C.categories), c.ar || c.en || "نوع")}${pairP("الاسم", `categories.${i}.ar`, `categories.${i}.en`)}</div>`).join("")}${addBtn("categories", "إضافة نوع")}</div>`;
+  if (TAB === "offer") h = `
+    <div class="card"><h2>الخدمات</h2>${C.services.map((s, i) => `<div class="item">${head("services", i, n(C.services), s.ar || s.en || "خدمة")}${pairP("اسم الخدمة", `services.${i}.ar`, `services.${i}.en`)}${pairP("الوصف", `services.${i}.dar`, `services.${i}.den`, true)}</div>`).join("")}${addBtn("services", "إضافة خدمة")}</div>
+    <div class="card"><h2>الباقات</h2>${C.packages.map((p, i) => `<div class="item">${head("packages", i, n(C.packages), p.ar || p.en || "باقة")}${pairP("اسم الباقة", `packages.${i}.ar`, `packages.${i}.en`)}${pair("السعر", `packages.${i}.price`)}<p class="hint">مثال: From $250 أو "السعر حسب الطلب".</p>${lines("ما تتضمنه", `packages.${i}.items.ar`, `packages.${i}.items.en`)}<label class="chk"><input type="checkbox" data-bool="packages.${i}.featured"${p.featured ? " checked" : ""}> إبراز هذه الباقة</label>${pair("نص الشارة فوق الباقة المبرزة", `packages.${i}.badge`)}</div>`).join("")}${addBtn("packages", "إضافة باقة")}</div>
+    <div class="card"><h2>طريقة العمل</h2>${C.process.map((s, i) => `<div class="item">${head("process", i, n(C.process), s.ar || s.en || "خطوة")}${pairP("الخطوة", `process.${i}.ar`, `process.${i}.en`)}${pairP("الشرح", `process.${i}.dar`, `process.${i}.den`, true)}</div>`).join("")}${addBtn("process", "إضافة خطوة")}</div>`;
+  if (TAB === "texts") h = `
+    <div class="card"><h2>نصوص الصفحة</h2>${pair("العنوان الكبير", "texts.heroTitle", true)}${pair("الجملة تحت العنوان", "texts.heroLead", true)}${pair("عنوان من أنا", "texts.aboutTitle")}${pair("نص من أنا", "texts.aboutBody", true)}${pair("عنوان قسم التواصل", "texts.ctaTitle")}${pair("جملة قسم التواصل", "texts.ctaLead", true)}</div>
+    <div class="card"><h2>خيارات "ماذا تحتاج؟" في نموذج التواصل</h2>${C.needs.map((x, i) => `<div class="item">${head("needs", i, n(C.needs), x.ar || x.en || "خيار")}${pairP("الخيار", `needs.${i}.ar`, `needs.${i}.en`)}</div>`).join("")}${addBtn("needs", "إضافة خيار")}</div>
+    <div class="card"><h2>الأسئلة الشائعة</h2><p class="mut small">القسم مخفي في الموقع ما دام فارغا.</p>${C.faq.map((q, i) => `<div class="item">${head("faq", i, n(C.faq), q.ar || q.en || "سؤال")}${pairP("السؤال", `faq.${i}.ar`, `faq.${i}.en`)}${pairP("الجواب", `faq.${i}.dar`, `faq.${i}.den`, true)}</div>`).join("")}${addBtn("faq", "إضافة سؤال")}</div>`;
+  if (TAB === "tm") h = `
+    <div class="card"><h2>آراء العملاء</h2><p class="mut small">يظهر القسم في الموقع عند إضافة أول رأي. استعمل كلام العميل الحقيقي وبإذنه.</p>
+    ${C.testimonials.map((t, i) => `<div class="item">${head("testimonials", i, n(C.testimonials), t.name || "رأي")}${pair("كلام العميل", `testimonials.${i}.quote`, true)}${f("اسم العميل", `testimonials.${i}.name`)}${pair("صفته (مثلا: صاحب متجر في دبي)", `testimonials.${i}.role`)}</div>`).join("")}
+    ${addBtn("testimonials", "إضافة رأي")}</div>`;
+  $("panel").innerHTML = h;
+};
+/* الملفات المرفوعة تظهر في المعاينة قبل الحفظ */
+const BLOBS = {};
+const src = p => BLOBS[p] || (/^https?:/i.test(p) ? p : "../" + p);
+
+$("panel").addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.bind) setP(C, t.dataset.bind, t.value);
+  else if (t.dataset.lines) setP(C, t.dataset.lines, t.value.split("\n").map(s => s.trim()).filter(Boolean));
+  else if (t.dataset.bool) setP(C, t.dataset.bool, t.checked);
+  else if (t.dataset.cat) { const w = C.works[+t.dataset.cat]; w.cats = [...$("panel").querySelectorAll(`[data-cat="${t.dataset.cat}"]:checked`)].map(x => x.value); }
+  else return;
+  dirty();
+});
+$("panel").addEventListener("change", async e => {
+  const t = e.target; if (!t.dataset.up || !t.files[0]) return;
+  const file = t.files[0], max = t.dataset.kind === "video" ? 25 : 5;
+  if (file.size > max * 1048576) { msg(`الملف أكبر من ${max} ميغا. صغّره ثم حاول مرة أخرى.`, "err"); t.value = ""; return; }
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
+  const path = `media/${Date.now().toString(36)}.${ext}`;
+  const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(file); });
+  UPLOADS[path] = b64; BLOBS[path] = URL.createObjectURL(file);
+  setP(C, t.dataset.up, path); draw(); msg("أُضيف الملف. اضغط حفظ ونشر ليظهر في الموقع.");
+});
+document.addEventListener("click", e => {
+  const tb = e.target.closest("[data-tab]"); if (tb) { TAB = tb.dataset.tab; draw(); return; }
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const list = C[b.dataset.list], i = +b.dataset.i;
+  if (b.dataset.act === "add") list.push(NEW[b.dataset.list]());
+  if (b.dataset.act === "del") list.splice(i, 1);
+  if (b.dataset.act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+  if (b.dataset.act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+  draw(); dirty();
+});
+
+/* ===== تحميل وحفظ ===== */
+const load = async () => {
+  msg("جار التحميل...");
+  try {
+    const r = await api(`contents/content.json?ref=${BRANCH}`);
+    C = norm(JSON.parse(dec(r.content))); ORIG = JSON.stringify(C); UPLOADS = {};
+    $("login").hidden = true; $("app").hidden = false; $("bar").hidden = false; $("logout").hidden = false;
+    draw(); msg("جاهز. عدّل ما تريد ثم اضغط حفظ ونشر.");
+  } catch (e) {
+    if ([401, 403, 404].includes(e.status)) { try { localStorage.removeItem(KEY); } catch (x) {} TOKEN = ""; }
+    showLogin(errText(e));
+  }
+};
+const showLogin = t => { $("login").hidden = false; $("app").hidden = true; $("bar").hidden = true; $("logout").hidden = true; $("loginMsg").textContent = t || ""; };
+$("loginBtn").onclick = () => { const v = $("token").value.trim(); if (!v) return; TOKEN = v; $("token").value = ""; try { localStorage.setItem(KEY, v); } catch (e) {} load(); };
+$("token").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+$("logout").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} TOKEN = ""; C = null; showLogin(""); };
+$("reload").onclick = () => { if (!changed()) return msg("لا توجد تغييرات."); C = norm(JSON.parse(ORIG)); UPLOADS = {}; draw(); msg("رجعت كل شيء كما كان."); };
+$("preview").onclick = () => {
+  const P = clone(C); const fix = o => { for (const k in o) { if (typeof o[k] === "string" && BLOBS[o[k]]) o[k] = BLOBS[o[k]]; else if (o[k] && typeof o[k] === "object") fix(o[k]); } };
+  fix(P);
+  try { localStorage.setItem("pfDraft", JSON.stringify(P)); } catch (e) { return msg("تعذّرت المعاينة في هذا المتصفح.", "err"); }
+  window.open("../?preview=1", "_blank", "noopener");
+};
+$("save").onclick = async () => {
+  if (!changed()) return msg("لا توجد تغييرات.");
+  $("save").disabled = true; msg("جار الحفظ...");
+  try {
+    const files = { "content.json": { text: JSON.stringify(C, null, 1) + "\n" } };
+    for (const [p, b] of Object.entries(UPLOADS)) files[p] = { base64: b };
+    await commitFiles(files, "تحديث البورتفوليو من لوحة التحكم");
+    ORIG = JSON.stringify(C); UPLOADS = {};
+    msg("تم الحفظ. يظهر التحديث في الموقع خلال دقيقة أو دقيقتين.", "ok");
+  } catch (e) { msg(errText(e), "err"); if (e.status === 401) showLogin(errText(e)); }
+  $("save").disabled = false;
+};
+addEventListener("beforeunload", e => { if (changed()) { e.preventDefault(); e.returnValue = ""; } });
+if (TOKEN) load(); else showLogin("");
+}
+</script>
+</body>
+</html>
